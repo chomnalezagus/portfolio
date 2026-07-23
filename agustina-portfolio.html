@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agustina Chomnalez — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --ink:#111111;
+    --muted:#9A9A9A;
+    --red:#E4483B;
+    --pink:#F5B8C4;
+    --line: rgba(17,17,17,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Montserrat', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+
+  .logo-name{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+  }
+  .logo-name .last{ font-style:italic; }
+
+  .cross{
+    position:relative;
+    width:20px; height:20px;
+  }
+  .cross::before, .cross::after{
+    content:''; position:absolute; background:var(--red);
+  }
+  .cross::before{ top:8px; left:0; width:20px; height:4px; }
+  .cross::after{ top:0; left:8px; width:4px; height:20px; }
+
+  /* ---------- TOP BAR (shown on work / contacto) ---------- */
+  .topbar{
+    display:none;
+    align-items:center; justify-content:space-between;
+    padding: 22px 40px;
+  }
+  .topbar.show{ display:flex; }
+  .topbar-logo{ font-size:1.3rem; display:flex; align-items:center; gap:4px; }
+  .topbar-nav{ display:flex; gap:28px; font-size:0.78rem; letter-spacing:0.05em; }
+  .topbar-nav a{ text-decoration:none; color:var(--muted); padding-bottom:4px; }
+  .topbar-nav a.active{ color:var(--ink); border-bottom:2px solid var(--ink); }
+
+  /* ---------- PAGES ---------- */
+  .page{ display:none; min-height:100vh; }
+  .page.active{ display:block; animation: fade .5s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+
+  /* ---------- LANDING ---------- */
+  #landing{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; position:relative; text-align:center; padding:20px;
+  }
+  #landing .cross{ position:absolute; top:15%; left:18%; }
+  #landing .cross.two{ top:auto; bottom:38%; right:20%; left:auto; transform:scale(0.6); background:none; }
+  #landing .cross.two::before, #landing .cross.two::after{ background:var(--pink); }
+  .landing-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    letter-spacing:-0.01em;
+  }
+  .landing-title .last{ font-style:italic; }
+  .landing-logo-gif{
+    max-width: min(560px, 80vw);
+    height:auto;
+  }
+  .topbar-logo-gif{
+    height: 26px;
+    width:auto;
+    display:block;
+  }
+  .landing-btn{
+    margin-top:48px;
+    background:var(--ink); color:var(--paper);
+    border:none; padding:12px 28px; border-radius:100px;
+    font-family:'Montserrat', sans-serif; font-size:0.85rem; font-weight:600;
+    letter-spacing:0.03em;
+    cursor:pointer;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .landing-btn:hover{ background:var(--red); transform:translateY(-2px); }
+
+  /* ---------- WORK ---------- */
+  #work-content{ padding: 20px 40px 80px; max-width:1300px; margin:0 auto; }
+  .work-intro{ margin: 30px 0 40px; max-width:56ch; color:var(--muted); font-size:0.95rem; line-height:1.6; }
+  .albums{ display:grid; grid-template-columns: repeat(3, 1fr); gap:26px; }
+  .album{
+    position:relative; border-radius:4px; overflow:hidden;
+    aspect-ratio: 4/3; display:block; text-decoration:none; color:var(--paper);
+    background:#111;
+  }
+  .album img{ width:100%; height:100%; object-fit:cover; display:block; opacity:0.88; transition: transform .5s ease, opacity .3s ease; }
+  .album:hover img{ transform:scale(1.04); opacity:1; }
+  .album-label{
+    position:absolute; left:20px; bottom:18px;
+    font-family:'Montserrat', sans-serif; font-weight:600; font-size:0.95rem;
+    letter-spacing:0.04em; text-transform:uppercase;
+  }
+  .album-source{
+    position:absolute; top:16px; right:16px;
+    background:rgba(255,255,255,0.9); color:var(--ink);
+    font-size:0.65rem; padding:5px 10px; border-radius:100px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .placeholder-note{
+    margin-top:16px; font-size:0.78rem; color:var(--red); font-style:italic;
+  }
+
+  /* ---------- ALBUM GALLERY ---------- */
+  #estudio-content, #recitales-content, #fotofijayback-content{ padding: 10px 40px 80px; max-width:1300px; margin:0 auto; }
+  .back-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.8rem; font-weight:600; letter-spacing:0.03em;
+    text-decoration:none; color:var(--ink);
+    margin: 20px 0 10px;
+  }
+  .back-link svg{ width:14px; height:14px; }
+  .album-gallery-title{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:2rem; margin: 10px 0 30px;
+  }
+  .photo-grid{
+    columns: 3 260px;
+    column-gap: 18px;
+  }
+  .photo-grid img{
+    width:100%; display:block; margin-bottom:18px;
+    border-radius:2px; cursor:zoom-in;
+    transition: opacity .3s ease;
+  }
+  .photo-grid img:hover{ opacity:0.9; }
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(17,17,17,0.94);
+    display:none; align-items:center; justify-content:center;
+    z-index:100; padding:30px;
+  }
+  .lightbox.show{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:90vh; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .lightbox-close{
+    position:absolute; top:24px; right:32px;
+    background:none; border:none; color:#fff; font-size:1.8rem;
+    cursor:pointer; line-height:1;
+  }
+
+  /* ---------- CONTACTO ---------- */
+  #contacto-content{ padding: 30px 40px 80px; max-width:640px; margin:0 auto; }
+  .contacto-title{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:2.4rem; margin: 30px 0 22px;
+  }
+  .contacto-desc{ color:var(--muted); font-size:0.95rem; margin-bottom:36px; }
+  .field{ margin-bottom:22px; }
+  .field label{ display:block; font-size:0.72rem; font-weight:600; letter-spacing:0.03em; margin-bottom:8px; }
+  .field input, .field textarea{
+    width:100%; border:none; border-bottom:1px solid var(--line);
+    padding: 10px 2px; font-family:'Montserrat',sans-serif; font-size:0.92rem;
+    background:transparent;
+  }
+  .field textarea{ resize:vertical; min-height:90px; }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--ink); }
+  .submit-btn{
+    margin-top: 6px;
+    background:var(--paper); border:1px solid var(--ink);
+    padding: 10px 26px; font-size:0.82rem; font-weight:600;
+    border-radius:2px; cursor:pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .submit-btn:hover{ background:var(--ink); color:var(--paper); }
+  .socials-label{ margin-top:50px; font-size:0.85rem; color:var(--ink); text-align:center; }
+  .socials{ display:flex; justify-content:center; gap:16px; margin-top:22px; }
+  .social-btn{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--red); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; font-size:0.85rem;
+    transition: transform .2s ease;
+  }
+  .social-btn:hover{ transform:translateY(-3px); }
+
+  footer{ text-align:center; padding:26px; font-size:0.72rem; color:var(--muted); }
+
+  @media (max-width:700px){
+    .topbar{ padding:18px 20px; }
+    #work-content, #contacto-content{ padding-left:20px; padding-right:20px; }
+    .albums{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<section class="page active" id="landing">
+  <div class="cross"></div>
+  <div class="cross two"></div>
+  <img class="landing-logo-gif" src="assets/Agustina_Chomnalez.gif" alt="Agustina chomnalez">
+  <button class="landing-btn" onclick="goTo('work')">Portfolio</button>
+</section>
+
+<!-- WORK -->
+<section class="page" id="work">
+  <div class="topbar show">
+    <img class="topbar-logo-gif" src="assets/Agustina_Chomnalez.gif" alt="Agustina chomnalez">
+    <nav class="topbar-nav">
+      <a href="#" class="active" onclick="goTo('work'); return false;">WORK</a>
+      <a href="#" onclick="goTo('contacto'); return false;">CONTACTO</a>
+    </nav>
+  </div>
+  <div id="work-content">
+    <p class="work-intro">Tres series activas. Cada álbum abre en una galería propia.</p>
+    <div class="albums">
+      <a class="album" href="#" onclick="goTo('estudio'); return false;">
+        <img src="assets/estudio/01.jpeg" alt="Portada del álbum Estudio">
+        <span class="album-label">Estudio</span>
+      </a>
+      <a class="album" href="#" onclick="goTo('fotofijayback'); return false;">
+        <img src="assets/foto-fija-y-back/01.jpeg" alt="Portada del álbum Foto fija y back">
+        <span class="album-label">Foto fija y back</span>
+      </a>
+      <a class="album" href="#" onclick="goTo('recitales'); return false;">
+        <img src="assets/recitales/01.jpeg" alt="Portada del álbum Recitales">
+        <span class="album-label">Recitales</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="page" id="contacto">
+  <div class="topbar show">
+    <img class="topbar-logo-gif" src="assets/Agustina_Chomnalez.gif" alt="Agustina chomnalez">
+    <nav class="topbar-nav">
+      <a href="#" onclick="goTo('work'); return false;">WORK</a>
+      <a href="#" class="active" onclick="goTo('contacto'); return false;">CONTACTO</a>
+    </nav>
+  </div>
+  <div id="contacto-content">
+    <h1 class="contacto-title">Contacto</h1>
+    <p class="contacto-desc">Si te gustó mi mirada y querés conectar conmigo, escribime por acá.</p>
+    <form action="mailto:chomnalezagus@gmail.com" method="post" enctype="text/plain">
+      <div class="field">
+        <label for="name">Name *</label>
+        <input id="name" type="text" placeholder="Your Name..." required>
+      </div>
+      <div class="field">
+        <label for="email">Email Address *</label>
+        <input id="email" type="email" placeholder="Your Email Address..." required>
+      </div>
+      <div class="field">
+        <label for="message">Message *</label>
+        <textarea id="message" placeholder="Your Message..." required></textarea>
+      </div>
+      <button class="submit-btn" type="submit">Submit</button>
+    </form>
+    <p class="socials-label">O encontrame en mis redes sociales</p>
+    <div class="socials">
+      <a class="social-btn" href="https://www.behance.net/agustinchomnal" target="_blank" rel="noopener" aria-label="Behance">Be</a>
+      <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
+      <a class="social-btn" href="#" aria-label="Instagram">IG</a>
+      <a class="social-btn" href="mailto:chomnalezagus@gmail.com" aria-label="Email">@</a>
+      <a class="social-btn" href="#" aria-label="WhatsApp">Wa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDIO GALLERY -->
+<section class="page" id="estudio">
+  <div class="topbar show">
+    <img class="topbar-logo-gif" src="assets/Agustina_Chomnalez.gif" alt="Agustina chomnalez">
+    <nav class="topbar-nav">
+      <a href="#" class="active" onclick="goTo('work'); return false;">WORK</a>
+      <a href="#" onclick="goTo('contacto'); return false;">CONTACTO</a>
+    </nav>
+  </div>
+  <div id="estudio-content">
+    <a class="back-link" href="#" onclick="goTo('work'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Volver a Work
+    </a>
+    <h1 class="album-gallery-title">Estudio</h1>
+    <div class="photo-grid" id="estudio-grid"></div>
+  </div>
+</section>
+
+<!-- RECITALES GALLERY -->
+<section class="page" id="recitales">
+  <div class="topbar show">
+    <img class="topbar-logo-gif" src="assets/Agustina_Chomnalez.gif" alt="Agustina chomnalez">
+    <nav class="topbar-nav">
+      <a href="#" class="active" onclick="goTo('work'); return false;">WORK</a>
+      <a href="#" onclick="goTo('contacto'); return false;">CONTACTO</a>
+    </nav>
+  </div>
+  <div id="recitales-content">
+    <a class="back-link" href="#" onclick="goTo('work'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Volver a Work
+    </a>
+    <h1 class="album-gallery-title">Recitales</h1>
+    <div class="photo-grid" id="recitales-grid"></div>
+  </div>
+</section>
+
+<!-- FOTO FIJA Y BACK GALLERY -->
+<section class="page" id="fotofijayback">
+  <div class="topbar show">
+    <img class="topbar-logo-gif" src="assets/Agustina_Chomnalez.gif" alt="Agustina chomnalez">
+    <nav class="topbar-nav">
+      <a href="#" class="active" onclick="goTo('work'); return false;">WORK</a>
+      <a href="#" onclick="goTo('contacto'); return false;">CONTACTO</a>
+    </nav>
+  </div>
+  <div id="fotofijayback-content">
+    <a class="back-link" href="#" onclick="goTo('work'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Volver a Work
+    </a>
+    <h1 class="album-gallery-title">Foto fija y back</h1>
+    <div class="photo-grid" id="fotofijayback-grid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer>© 2026 Agustina Chomnalez</footer>
+
+<script>
+  function goTo(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function buildGallery(gridId, photos){
+    const grid = document.getElementById(gridId);
+    photos.forEach((src, i) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Foto ${i+1}`;
+      img.loading = 'lazy';
+      img.onclick = () => openLightbox(src);
+      grid.appendChild(img);
+    });
+  }
+
+  const estudioPhotos = [
+    'assets/estudio/01.jpeg','assets/estudio/02.jpeg','assets/estudio/03.jpeg',
+    'assets/estudio/04.jpeg','assets/estudio/05.jpeg','assets/estudio/06.jpeg',
+    'assets/estudio/07.jpeg','assets/estudio/08.jpeg','assets/estudio/09.jpeg'
+  ];
+  buildGallery('estudio-grid', estudioPhotos);
+
+  const recitalesPhotos = Array.from({length: 19}, (_, i) =>
+    `assets/recitales/${String(i+1).padStart(2,'0')}.jpeg`
+  );
+  buildGallery('recitales-grid', recitalesPhotos);
+
+  const fotoFijaPhotos = Array.from({length: 13}, (_, i) =>
+    `assets/foto-fija-y-back/${String(i+1).padStart(2,'0')}.jpeg`
+  );
+  buildGallery('fotofijayback-grid', fotoFijaPhotos);
+
+  function openLightbox(src){
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('show');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('show');
+  }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+</html>
